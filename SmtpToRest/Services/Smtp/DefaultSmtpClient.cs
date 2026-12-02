@@ -1,6 +1,7 @@
 ﻿using System.Net.Mail;
 using System.Threading;
 using System.Threading.Tasks;
+using MailKit;
 using MailKit.Security;
 
 namespace SmtpToRest.Services.Smtp;
@@ -23,6 +24,6 @@ internal class DefaultSmtpClient : MailKit.Net.Smtp.SmtpClient, ISmtpClient
 		{
 			throw new SmtpException("Unable to convert message to MimeKit message format");
 		}
-		return base.SendAsync(mimeMessage, cancellationToken);
+		return base.SendAsync(new SendRequest(mimeMessage), cancellationToken);
 	}
 }
