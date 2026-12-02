@@ -163,7 +163,7 @@ public partial class SmtpServerHostedServiceTests : IDisposable
 		{
 			Logger.Verify(l => l.Log(logLevel,
 				It.IsAny<EventId>(),
-				It.Is<It.IsAnyType>((v, _) => v.ToString()!.Contains(message)),
+				It.Is<It.IsAnyType>((v, _) => v!.ToString()!.Contains(message)),
 				It.Is<Exception>(ex => ex.GetType().IsAssignableTo(exceptionType)),
 				It.IsAny<Func<It.IsAnyType, Exception, string>>()!), Times.AtLeastOnce);
 		}
@@ -171,7 +171,7 @@ public partial class SmtpServerHostedServiceTests : IDisposable
 		{
 			Logger.Verify(l => l.Log(logLevel,
 				It.IsAny<EventId>(),
-				It.Is<It.IsAnyType>((v, _) => v.ToString()!.Contains(message)),
+				It.Is<It.IsAnyType>((v, _) => v!.ToString()!.Contains(message)),
 				It.IsAny<Exception>(),
 				It.IsAny<Func<It.IsAnyType, Exception, string>>()!), Times.AtLeastOnce);
 		}
