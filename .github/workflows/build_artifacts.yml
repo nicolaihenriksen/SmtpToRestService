@@ -32,8 +32,6 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
-            8.x
-            9.x
             10.x
           
       - name: Restore dependencies
@@ -58,7 +56,7 @@ jobs:
           max_attempts: 3
           retry_on: error
           command: |
-            dotnet publish ./SmtpToRest.WindowsService/SmtpToRest.WindowsService.csproj -p:Configuration=Release -p:BuildVersion=${{ inputs.buildVersion }} -p:DebugType=None -p:DebugSymbols=false -f net8.0 -o:./SmtpToRest.WindowsService/publish
+            dotnet publish ./SmtpToRest.WindowsService/SmtpToRest.WindowsService.csproj -p:Configuration=Release -p:BuildVersion=${{ inputs.buildVersion }} -p:DebugType=None -p:DebugSymbols=false -f net10.0 -o:./SmtpToRest.WindowsService/publish
             rm ./SmtpToRest.WindowsService/publish/appsettings.Development.json
     
       - name: Upload self-contained EXE as artifact
